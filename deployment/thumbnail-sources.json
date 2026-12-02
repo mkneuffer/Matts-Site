@@ -61,10 +61,15 @@
     },
     {
       "project": "page-studio-xr",
-      "file": "images/web/page-studio-xr.jpg",
-      "source": "Built-in image_gen tool",
-      "style": "White blueprint sketch on warm white paper with gray graphite and pale blue-gray drafting lines",
-      "prompt": "A spatial web-design workspace: a large floating page canvas containing a simple wireframe hero image, heading bars and content blocks, flanked by a small phone, tablet and desktop layout preview at different sizes. A few component cards hover nearby as if being arranged into the page. Draw all panels in gentle isometric perspective to emphasize spatial creation. No code, no actual app screenshot, no readable text or logos."
+      "file": "images/web/page-studio.jpg",
+      "source": "Devpost gallery, https://devpost.com/software/page-studio",
+      "video": "https://youtu.be/Z9LJQmyo1YY"
+    },
+    {
+      "project": "sneak-a-snack",
+      "file": "images/web/sneak-a-snack.jpg",
+      "source": "Devpost gallery, https://devpost.com/software/sneak-a-snack",
+      "video": "https://youtu.be/CUzi74dLO7Q"
     }
   ],
   "sharedPrompt": "Use case: conceptual illustration\nAsset type: portfolio project thumbnail, landscape 16:10 composition\nPrimary request: a polished stylized white blueprint sketch that clearly represents this project.\nStyle/medium: architectural technical sketch on warm white paper, fine gray graphite and restrained pale blue-gray drafting lines, subtle paper texture, crisp stronger contour lines for the main subject. Mostly white; no solid blue background, dark backdrop, colorful fills or photorealistic rendering.\nComposition/framing: one coherent central subject, generous white space, readable at thumbnail size, wide composition with all important details safely away from the edge. Thin dimension guides, small crosshairs and drafting arcs are decorative only.\nText: none.\nConstraints: conceptual illustration, never a realistic screenshot of a working app. No proprietary technical diagrams, code, logos, watermarks, readable text or decorative title. Keep the illustration uncluttered.\nSubject: "

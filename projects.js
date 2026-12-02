@@ -79,6 +79,63 @@ const PROJECTS = [
         ]
     },
     {
+        id: 'sneak-a-snack',
+        title: 'Sneak-A-Snack',
+        category: 'xr',
+        org: 'Meta VR Start Developer Competition 2026',
+        year: '2026',
+        cover: { src: 'images/web/sneak-a-snack.jpg', alt: 'Sneak-A-Snack title art: a pillowcase full of snacks in front of a glowing tent with a hand shadow on it' },
+        summary: 'A two-player, hands-only co-op game for Meta Quest where you can only talk through the shadows of your hands. One camper makes shadow puppets on the tent wall; the other reads them and sneaks the right snacks out of the camp canteen.',
+        tools: ['Unity 6', 'Meta XR SDK', 'Interaction SDK', 'Netcode for GameObjects', 'Vivox', 'Blender', 'WebXR'],
+        specs: [
+            ['Platform', 'Meta Quest, Unity 6 with Meta XR SDK'],
+            ['Input', 'Hands only, with high-frequency hand tracking and microgestures'],
+            ['Players', 'Two-player online co-op by room code, local Wi-Fi, or Meta friend invite'],
+            ['Multiplayer', 'Meta Multiplayer Building Blocks, Netcode for GameObjects, Lobby and Relay'],
+            ['Voice', 'Vivox, with microphones gated by game phase'],
+            ['Prototype', 'Built first in WebXR with three.js, then ported to Unity']
+        ],
+        links: [
+            { label: 'Watch the trailer', href: 'https://youtu.be/CUzi74dLO7Q' },
+            { label: 'Get it on Meta Quest', href: 'https://www.meta.com/s/8ESkb8Ubw' },
+            { label: 'Read the Devpost write-up', href: 'https://devpost.com/software/sneak-a-snack' }
+        ],
+        body: [
+            { type: 'video', youtube: 'CUzi74dLO7Q', title: 'Sneak-A-Snack trailer' },
+            { type: 'text', text: 'Every kid who has been to summer camp knows the canteen is where the good stuff is, and that after lights-out you have to be quiet. Shadow puppets on the tent wall are one of the oldest games there is. Sneak-A-Snack started from a question: is Quest hand tracking good enough for your real hands to cast a shadow someone else can read?' },
+            { type: 'heading', text: 'How it plays' },
+            {
+                type: 'list', items: [
+                    'The tent camper gets a list of three snacks and makes hand shadows of them on the tent wall.',
+                    'The canteen camper reads the shadows on the glowing tent, picks the matching snacks off the shelves or out of the fridge, and drops them into the numbered pockets of a pillowcase.',
+                    'Once a list is up, both microphones shut off. The only way to be heard is the camp megaphone, and every shout risks getting you caught.',
+                    'The tent’s clipboard shows what’s in each pocket but never whether it’s right, so the tent camper can sign a correction before the bell is rung.',
+                    'After each round the mics come back on and the players swap stations, so everyone is both the signer and the reader. A run is four rounds, with the best teams on a leaderboard.'
+                ]
+            },
+            { type: 'gallery', images: [
+                { src: 'images/web/sneak-a-snack-bird.jpg', alt: 'A bird hand shadow on the tent wall with the prompt “Communicate each item to the other player using shadows”' },
+                { src: 'images/web/sneak-a-snack-wave.jpg', alt: 'A waving hand shadow on the tent wall, labelled Waving Wafers' },
+                { src: 'images/web/sneak-a-snack-canteen.jpg', alt: 'The camp canteen, with shelves of snacks, a fridge, and a counter with a bell' },
+                { src: 'images/web/sneak-a-snack-camp.jpg', alt: 'The tent and canteen at night in a snowy pine forest' },
+                { src: 'images/web/sneak-a-snack-tent.jpg', alt: 'Inside the tent, with a lamp on a crate and supplies on the floor' }
+            ] },
+            { type: 'heading', text: 'Learning with your hands' },
+            { type: 'text', text: 'New players start in a firelit cave, where a coach teaches movement one gesture at a time. Each step is a hand shape held up to the light: an open hand, the OK sign, a rabbit, feeding a log to the fire, a thumbs up. Finishing sends you on a time-lapse ride from the cave through a Greek temple and a 1650s town to the campfire where the game begins. A passthrough practice mode hangs a paper screen in your real room so you can rehearse shapes anywhere.' },
+            { type: 'heading', text: 'How it’s built' },
+            {
+                type: 'list', items: [
+                    'Instead of full shadow maps, every tracked hand joint drives a silhouette rendered small from the light’s point of view and projected onto the tent canvas. It’s cheap on Quest and reads crisply.',
+                    'A pose filter holds a lost hand for 0.3 seconds and then fades it, so tracking dropouts read as a natural flicker instead of a glitch.',
+                    'Game state goes over a reliable channel, while hands, head, and props stream at about 36 Hz on an unreliable channel and are filtered on arrival.',
+                    'A shape gallery tested all 37 snack shadows for readability and tracking, and look-alike shapes are kept out of the same list.',
+                    'The camp, canteen, tent, and each era of the time warp were built in Blender and baked for Quest, with a fixed triangle budget for the 37 snacks, foveation, and shader warm-up behind every scene fade.',
+                    'The shadow idea was prototyped in WebXR with three.js, then ported to Unity to use Meta’s SDKs fully.'
+                ]
+            }
+        ]
+    },
+    {
         id: 'electrician-training-lab',
         title: 'ESAMTAC: Electrician Virtual Training Lab',
         category: 'xr',
@@ -337,33 +394,58 @@ const PROJECTS = [
     },
     {
         id: 'page-studio-xr',
-        title: 'Page Studio XR',
+        title: 'Page Studio',
         category: 'xr',
         featured: true,
-        cover: { src: 'images/web/page-studio-xr.jpg', alt: 'White blueprint concept sketch of a spatial page canvas and device previews', caption: 'Concept illustration' },
-        summary: 'A spatial website builder where pages, components, and device previews become objects in the room. Assemble a site with gestures and voice, check phone and desktop layouts, and export HTML and CSS.',
-        tools: ['WebXR', 'three.js', 'Unity', 'HTML / CSS'],
+        org: 'Meta VR Start Developer Competition 2026',
+        year: '2026',
+        cover: { src: 'images/web/page-studio.jpg', alt: 'Page Studio in passthrough: a website on a large panel with live phone, tablet, laptop, and monitor previews on a real desk' },
+        summary: 'A hands-first website studio for Meta Quest that uses your room instead of a screen. Build a site on your real desk, see it live on real-size phones, tablets, and monitors at once, and publish it to your phone with a QR code.',
+        tools: ['Unity 6', 'Meta XR SDK', 'Interaction SDK', 'Depth API', 'Spatial anchors', 'Whisper', 'WebXR'],
         specs: [
-            ['Experiences', 'WebXR studio, desktop editor, companion Unity build for Quest'],
-            ['Workflow', 'Build, edit, review, preview, export'],
-            ['Previews', 'Phone, tablet, and desktop layouts at real size'],
-            ['Output', 'HTML/CSS export, link and QR previews']
+            ['Platform', 'Meta Quest, Unity 6 (URP) with Meta XR SDK'],
+            ['Input', 'Hands only, plus on-device voice'],
+            ['Mixed reality', 'Passthrough, desk and wall detection, depth occlusion, spatial anchors, colocation'],
+            ['Previews', '21 devices at real physical size, up to three at once, updating live'],
+            ['Output', 'Publish with a QR code, or export clean HTML and CSS'],
+            ['Prototype', 'Built first in WebXR, then converted to Unity']
+        ],
+        links: [
+            { label: 'Watch the demo', href: 'https://youtu.be/Z9LJQmyo1YY' },
+            { label: 'Get it on Meta Quest', href: 'https://www.meta.com/s/4weU975eN' },
+            { label: 'Read the Devpost write-up', href: 'https://devpost.com/software/page-studio' }
         ],
         body: [
-            { type: 'text', text: 'Page Studio XR explores web design as a spatial workspace. The page sits ahead of the user, the site map organizes navigation to one side, and a device wall shows how the same site looks at phone, tablet, and desktop sizes.' },
-            { type: 'heading', text: 'Build and edit in the room' },
+            { type: 'video', youtube: 'Z9LJQmyo1YY', title: 'Page Studio demo on Meta Quest' },
+            { type: 'text', text: 'Sites are opened on phones, foldables, tablets, laptops, wall-size monitors, and more and more inside headsets, but they are still built in one flat window. Page Studio uses what a headset can do that a laptop can’t: show the whole site, on every screen size, all at once and at real size. It’s aimed at small business owners who know what they want to say but not how CSS works, and at freelancers who want clean code to hand over.' },
+            { type: 'heading', text: 'Build on your real desk' },
             {
                 type: 'list', items: [
-                    'Start with a brief or a template, then grab components and place them into the page.',
-                    'Select and rearrange blocks, edit content and styling, and connect pages through the spatial site map.',
-                    'Bring the brand palette to the hand to apply colors and typography.',
-                    'Import photos and videos into a media wall, then drag them into the page.',
-                    'Compare layout variants and inspect the page as separated depth layers.'
+                    'The studio finds your desk with live depth sensing and lays itself out within arm’s reach. The working page leans on the desk like a large tablet: scroll with a finger, tap to select, and lift a block out to move it.',
+                    'Grab a section template off the shelf and drop it on the page, or toss it into the nearest valid slot. Drops only land where they’re valid, so the layout never breaks.',
+                    'Pull a thread from a button to a page in the floating site map to link them.',
+                    'Turn your off hand palm up to open the brand palette, then dip a finger in a colour and touch a block to paint it, with a contrast check on every touch.',
+                    'An exploded view pulls the page apart into sections, rows, columns, and blocks, so layout nesting becomes something you can see and grab.'
                 ]
             },
-            { type: 'heading', text: 'Check the result before sharing' },
-            { type: 'text', text: 'Real-size device previews let users check the site at different screen sizes. A reviewer flags issues such as contrast, missing image descriptions, heading order, and phone overflow. The studio supports version comparison and restore, HTML/CSS export, and link or QR previews when connected to its companion server.' },
-            { type: 'text', text: 'The WebXR and Unity builds share saved project files. A desktop editor supports detailed text and property edits alongside the headset experience.' }
+            { type: 'heading', text: 'Every screen, at real size' },
+            { type: 'text', text: 'Set phones, tablets, laptops, and monitors down on your desk or floor, choosing from 21 devices. Each shows the site at that device’s real viewport and physical size, inside its browser chrome, and updates live as you edit. Tap links, scroll, turn a phone sideways, or unfold a foldable. A cramped button on mobile is obvious at a glance, and each device keeps its own spatial anchor.' },
+            { type: 'gallery', images: [
+                { src: 'images/web/page-studio-start.jpg', alt: 'Page Studio start menu in the headset with a hand pinching the Start button' },
+                { src: 'images/web/page-studio-drag.jpg', alt: 'A hand carrying a video section onto the page, with the drop slot outlined' },
+                { src: 'images/web/page-studio-layout.jpg', alt: 'The full studio layout: pages and layers, the working page, brand settings, and section library around the user' }
+            ] },
+            { type: 'heading', text: 'Voice, review, and publishing' },
+            {
+                type: 'list', items: [
+                    'On-device speech-to-text: “Build me a site for my coffee cart” makes a multi-page draft, and “give me three other headers” floats up variants to choose from.',
+                    'Ask “is it ready?” and the reviewer pins flags to blocks with problems such as contrast, missing alt text, heading order, broken links, phone overflow, and tap-target size. Pinch a flag to apply its fix.',
+                    'Say “publish” and a QR code appears. Scan it with your real phone through passthrough to see the site live in your hand, or export a zip of clean HTML and CSS.',
+                    'AI speeds things up but isn’t required: templates, restyling, every reviewer check, voice commands, export, and publishing all work with no model connected.'
+                ]
+            },
+            { type: 'heading', text: 'From WebXR prototype to Unity' },
+            { type: 'text', text: 'I prototyped Page Studio in WebXR to iterate quickly on the design, then converted it to Unity for a better end-user experience on Quest. The Unity build uses the Meta XR SDK for hand interactions, Depth API occlusion so real hands and objects pass in front of panels, persistent spatial anchors, colocation for a second headset, and compositor layers so web text stays sharp. Shared test data keeps the Unity core identical to the WebXR one, and a drift test checks that the in-headset preview matches the exported site in a browser at desktop, tablet, and phone widths.' }
         ]
     },
     {

@@ -30,21 +30,16 @@
             navToggle.textContent = open ? 'Close' : 'Menu';
         };
         navToggle.addEventListener('click', () => setOpen(!navLinks.classList.contains('is-open')));
-        navLinks.addEventListener('click', (e) => { if (e.target.closest('a')) setOpen(false); });
+        document.addEventListener('click', e => {
+            if (!navToggle.contains(e.target)) setOpen(false);
+        });
         document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
-    }
-
-    const nav = document.querySelector('.site-nav');
-    if (nav) {
-        const onScroll = () => nav.classList.toggle('is-scrolled', window.scrollY > 8);
-        onScroll();
-        window.addEventListener('scroll', onScroll, { passive: true });
     }
 
     document.querySelectorAll('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); });
 })();
 
-// ───────────────────────────── Projects: featured rows, index, filters, detail sheet
+// ───────────────────────────── Projects: gallery, index, filters, detail sheet
 
 (function () {
     if (typeof PROJECTS === 'undefined') return;
@@ -61,23 +56,80 @@
         return `<dl class="specs">${specs.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`;
     }
 
-    // Featured: a 2 x 2 grid
-    const featuredEl = document.getElementById('featured');
-    if (featuredEl) {
-        featuredEl.innerHTML = PROJECTS.filter((p) => p.featured).map((p) => {
-            const lines = p.coverText || (p.tools || []).slice(0, 3);
-            const media = p.cover
-                ? `<img src="${esc(p.cover.src)}" alt="${esc(p.cover.alt || '')}" loading="lazy"${p.cover.fit === 'contain' ? ' data-fit="contain"' : ''}>`
-                : `<span class="case-type" aria-hidden="true">${lines.map((l) => `<span>${esc(l)}</span>`).join('')}</span>`;
-            return `
-            <article class="case">
-                <button class="case-media${p.cover ? '' : ' is-type'}" type="button" data-open="${esc(p.id)}" aria-label="Open ${esc(p.title)}">${media}</button>
-                <h3><button class="case-link" type="button" data-open="${esc(p.id)}">${esc(p.title)}</button></h3>
-                <p class="case-meta">${esc([p.org, p.year].filter(Boolean).join(', ') || typeLabel(p))}</p>
-                <p class="case-summary">${esc(p.summary)}</p>
-            </article>`;
-        }).join('');
+    // Keep the underlying view intact while a project is open.
+    let returnHash = '';
+    function route() {
+        const hash = location.hash;
+        if (hash.startsWith('#project/')) return;
+        const view = ['#about', '#experience', '#stack', '#contact'].includes(hash)
+            ? 'about' : hash === '#index' ? 'index' : 'work';
+        document.body.dataset.view = view;
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            if (link.hash === '#' + view) link.setAttribute('aria-current', 'page');
+            else link.removeAttribute('aria-current');
+        });
+        if (hash !== returnHash) {
+            if (view === 'about' && hash !== '#about') document.getElementById(hash.slice(1)).scrollIntoView();
+            else window.scrollTo({top: 0, behavior: 'instant'});
+        }
+        returnHash = hash;
     }
+    route();
+    window.addEventListener('hashchange', route);
+
+    const stage = document.getElementById('work');
+    const stories = PROJECTS.filter(p => p.feature).sort((a, b) => a.feature.order - b.feature.order);
+    const pad = n => String(n).padStart(2, '0');
+    const art = stage.querySelector('.landscapes');
+    const frames = stage.querySelector('.frames');
+    let current = 0;
+
+    stories.forEach(({title, feature}, i) => {
+        const image = new Image();
+        image.alt = '';
+        image.src = feature.art;
+        art.append(image);
+        const frame = document.createElement('button');
+        frame.type = 'button';
+        frame.setAttribute('aria-label', title);
+        frame.append(image.cloneNode());
+        frame.addEventListener('click', () => show(i));
+        frames.append(frame);
+    });
+    stage.querySelector('.total').textContent = pad(stories.length);
+
+    function show(index) {
+        current = (index + stories.length) % stories.length;
+        const {id, feature} = stories[current];
+        stage.dataset.project = id;
+        stage.querySelector('.medium').textContent = feature.medium;
+        stage.querySelector('h1').textContent = feature.title;
+        stage.querySelector('.intro').textContent = feature.intro;
+        stage.querySelector('.open-story').dataset.open = id;
+        stage.querySelector('.number').textContent = pad(current + 1);
+        stories.forEach((_, i) => {
+            art.children[i].classList.toggle('active', i === current);
+            frames.children[i].setAttribute('aria-pressed', String(i === current));
+        });
+    }
+    show(0);
+    const [prev, next] = stage.querySelectorAll('.steppers button');
+    prev.addEventListener('click', () => show(current - 1));
+    next.addEventListener('click', () => show(current + 1));
+    document.addEventListener('keydown', event => {
+        if (document.body.dataset.view !== 'work' || document.querySelector('dialog[open]') ||
+            event.altKey || event.ctrlKey || event.metaKey) return;
+        if (event.key === 'ArrowLeft') show(current - 1);
+        if (event.key === 'ArrowRight') show(current + 1);
+    });
+    let start;
+    stage.addEventListener('touchstart', e => { start = e.touches[0]; }, {passive: true});
+    stage.addEventListener('touchend', e => {
+        if (!start || e.touches.length) return;
+        const dx = e.changedTouches[0].clientX - start.clientX;
+        const dy = e.changedTouches[0].clientY - start.clientY;
+        if (Math.abs(dx) > Math.max(50, Math.abs(dy))) show(current + (dx < 0 ? 1 : -1));
+    });
 
     // Index
     const grid = document.getElementById('project-grid');
@@ -86,16 +138,14 @@
         grid.innerHTML = PROJECTS.map((p) => {
             const thumb = p.cover
                 ? `<img src="${esc(p.cover.src)}" alt="" loading="lazy"${p.cover.fit === 'contain' ? ' data-fit="contain"' : ''}>`
-                : '';
+                : `<span class="monogram" aria-hidden="true">${esc(p.title[0])}</span>`;
             return `<li data-category="${esc(p.category)}">
                 <button class="index-row" type="button" data-open="${esc(p.id)}">
                     <span class="index-thumb">${thumb}</span>
                     <span>
                         <span class="index-title">${esc(p.title)}</span>
-                        <span class="index-summary">${esc(p.summary)}</span>
                     </span>
                     <span class="index-type">${esc(typeLabel(p))}</span>
-                    <span class="index-when">${esc([p.org, p.year].filter(Boolean).join(', '))}</span>
                 </button>
             </li>`;
         }).join('');
@@ -150,7 +200,7 @@
 
     let opener = null;
 
-    function renderBlock(b) {
+    function renderBlock(b, autoplay = false) {
         switch (b.type) {
             case 'text':
                 return String(b.text).split(/\n\n+/).map((t) => `<p>${esc(t)}</p>`).join('');
@@ -168,7 +218,7 @@
                 }).join('')}</div>`;
             case 'video':
                 if (b.youtube) {
-                    return `<div class="frame is-video"><iframe src="https://www.youtube-nocookie.com/embed/${esc(b.youtube)}" title="${esc(b.title || 'Video')}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`;
+                    return `<div class="frame is-video"><iframe src="https://www.youtube-nocookie.com/embed/${esc(b.youtube)}${autoplay ? '?autoplay=1' : ''}" title="${esc(b.title || 'Video')}" loading="lazy" allow="autoplay; accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`;
                 }
                 return `<div class="frame"><video src="${esc(b.src)}"${b.poster ? ` poster="${esc(b.poster)}"` : ''} controls playsinline preload="metadata"></video></div>`;
             case 'embed':
@@ -183,6 +233,7 @@
         const prev = PROJECTS[(i - 1 + PROJECTS.length) % PROJECTS.length];
         const next = PROJECTS[(i + 1) % PROJECTS.length];
         const primaryVideo = (p.body || []).find((b) => b.type === 'video');
+        const preview = primaryVideo?.youtube && p.cover && p.cover.fit !== 'contain';
         const bodyBlocks = (p.body || []).filter((b) => b !== primaryVideo);
         const links = [...(p.links || [])];
         if (primaryVideo && primaryVideo.youtube && !links.some((l) => l.href.includes(primaryVideo.youtube))) {
@@ -201,15 +252,25 @@
                 ${orgLine(p) ? `<p class="sheet-org">${esc(orgLine(p))}</p>` : ''}
                 <p class="sheet-summary">${esc(p.summary)}</p>
                 ${links.length ? `<div class="sheet-links">${links.map((l) => `<a class="button" href="${esc(l.href)}"${/^https?:/.test(l.href) ? ' target="_blank" rel="noopener"' : ''}>${esc(l.label)}</a>`).join('')}</div>` : ''}
-                ${primaryVideo ? `<div class="sheet-media">${renderBlock(primaryVideo)}</div>` : ''}
+                ${primaryVideo ? `<div class="sheet-media">${preview
+                    ? `<button type="button" class="video-preview" aria-label="Play ${esc(p.title)} video"><img src="${esc(p.cover.src)}" alt=""></button>`
+                    : renderBlock(primaryVideo)}</div>` : ''}
                 ${showCover ? `<figure class="sheet-cover"><img src="${esc(p.cover.src)}" alt="${esc(p.cover.alt || '')}">${p.cover.caption ? `<figcaption>${esc(p.cover.caption)}</figcaption>` : ''}</figure>` : ''}
                 ${specsList([...(p.specs || []), ...(p.tools && p.tools.length ? [['Tools', p.tools.join(', ')]] : [])])}
-                ${bodyBlocks.length ? `<div class="blocks">${bodyBlocks.map(renderBlock).join('')}</div>` : ''}
+                ${bodyBlocks.length ? `<div class="blocks">${bodyBlocks.map(b => renderBlock(b)).join('')}</div>` : ''}
                 <nav class="sheet-nav" aria-label="More projects">
                     <button type="button" data-open="${esc(prev.id)}"><small>Previous</small>${esc(prev.title)}</button>
                     <button type="button" data-open="${esc(next.id)}"><small>Next</small>${esc(next.title)}</button>
                 </nav>
             </article>`;
+        if (preview) {
+            inner.querySelector('.video-preview').addEventListener('click', () => {
+                const media = inner.querySelector('.sheet-media');
+                media.innerHTML = renderBlock(primaryVideo, true);
+                media.tabIndex = -1;
+                media.focus({preventScroll: true});
+            });
+        }
         sheet.scrollTop = 0;
         document.title = `${p.title}, Matthew Neuffer`;
     }
@@ -236,7 +297,7 @@
         document.title = baseTitle;
         inner.innerHTML = '';
         if (location.hash.startsWith('#project/')) {
-            history.replaceState(null, '', location.pathname + location.search);
+            history.replaceState(null, '', location.pathname + location.search + returnHash);
         }
         if (opener && document.contains(opener)) opener.focus({ preventScroll: true });
     });
@@ -249,7 +310,13 @@
         const btn = e.target.closest('[data-open]');
         if (!btn) return;
         if (!sheet.open) opener = btn;
-        location.hash = `project/${btn.dataset.open}`;
+        const hash = `#project/${btn.dataset.open}`;
+        if (sheet.open) {
+            history.replaceState(null, '', hash);
+            openFromHash();
+        } else {
+            location.hash = hash;
+        }
     });
 
     window.addEventListener('hashchange', openFromHash);
@@ -383,62 +450,4 @@
         }
         status.textContent = 'The scene needs WebGL and an internet connection. Check both and reload to try again.';
     });
-})();
-
-// Draw a static landscape at the actual viewport resolution.
-(function () {
-    const canvas = document.querySelector('.terrain');
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-
-    function draw() {
-        const w = canvas.clientWidth;
-        const h = canvas.clientHeight;
-        const scale = Math.min(window.devicePixelRatio, 2);
-        canvas.width = w * scale;
-        canvas.height = h * scale;
-        ctx.scale(scale, scale);
-        ctx.strokeStyle = ctx.fillStyle = getComputedStyle(canvas).getPropertyValue('--accent');
-        const mobile = w <= 760;
-        const height = mobile ? h * .45 : h;
-        const horizon = h - height * .44;
-        const center = mobile ? .5 : .74;
-
-        // Scattered points above the grid
-        for (let i = 1; i < w * .32; i++) {
-            const x = w * ((i * .618034) % 1);
-            const y = h - height * (.2 + ((i * .754878) % 1) * .8);
-            ctx.globalAlpha = .15 + (i % 7) * .075;
-            const size = i % 8 ? 1 : 2;
-            ctx.fillRect(x, y, size, size);
-        }
-
-        const cols = Math.ceil(w / 16);
-        const previous = [];
-        ctx.lineWidth = .75;
-        for (let row = 0; row <= 52; row++) {
-            const z = row / 52;
-            ctx.globalAlpha = (.12 + .32 * Math.sin(z * Math.PI)) * (1 - z ** 3);
-            ctx.beginPath();
-            for (let col = -cols * 2; col <= cols; col++) {
-                const x = col * 16 * (.58 + z * 1.7);
-                const u = x / height;
-                const ridge = Math.cos(u * 5 - z * 6) * .085 + Math.sin(u * 10 + z * 6) * .046
-                    + Math.cos(u * 15 + z * 4) * .025;
-                const y = horizon + height * (.61 * z ** 1.65 + ridge * (1 - z) - .12 * Math.abs(u));
-                const px = x + w * center;
-                ctx.lineTo(px, y);
-                if (row) {
-                    ctx.lineTo(...previous[col + 2 * cols]);
-                    ctx.moveTo(px, y);
-                }
-                previous[col + 2 * cols] = [px, y];
-            }
-            ctx.stroke();
-        }
-    }
-
-    new ResizeObserver(draw).observe(canvas);
-    document.addEventListener('themechange', draw);
 })();

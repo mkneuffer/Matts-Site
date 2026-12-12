@@ -10,7 +10,7 @@
  *   summary   one or two sentences, shown on the card and at the top of the page
  *   org       who it was for or where it was built (optional)
  *   year      e.g. '2025' or '2024–25' (optional)
- *   featured  true to show it in the "Selected work" grid; four fit best (optional)
+ *   feature   optional gallery illustration, order, display title, medium and introduction
  *   cover     { src, fit: 'cover' | 'contain', alt, caption } — omit for a text-only card
  *   coverText ['Unity', 'OpenXR', ...]  — lines set as a typographic cover when there is no image
  *   tools     ['Unity', 'OpenXR', ...]
@@ -41,7 +41,6 @@ const PROJECTS = [
         id: 'mattseye',
         title: 'MattsEye',
         category: 'xr',
-        featured: true,
         cover: { src: 'images/web/mattseye.png', alt: 'MattsEye title card with compass markings and a circular shared-space dial' },
         summary: 'A recreation of Anduril’s EagleEye demo that connects iPhones and headsets in one shared spatial environment. Aligned point clouds, people and object detection, and a tabletop map bring multiple devices’ views together.',
         tools: ['Unity', 'Web server', 'iPhone', 'Meta Quest 3', 'LiDAR / depth sensing', 'Monocular cameras', 'GPS / compass'],
@@ -80,6 +79,13 @@ const PROJECTS = [
     },
     {
         id: 'sneak-a-snack',
+        feature: {
+            order: 1,
+            art: 'images/gallery/camp.webp',
+            title: 'Sneak-A-Snack',
+            medium: 'Meta Quest · Co-op game',
+            intro: 'Two campers, one snack heist. Use hand shadows on a tent wall to tell your partner what to steal from the camp canteen.'
+        },
         title: 'Sneak-A-Snack',
         category: 'xr',
         org: 'Meta VR Start Developer Competition 2026',
@@ -137,9 +143,15 @@ const PROJECTS = [
     },
     {
         id: 'electrician-training-lab',
+        feature: {
+            order: 3,
+            art: 'images/gallery/lab.webp',
+            title: 'Electrician Training Lab',
+            medium: 'Virtual reality · Training',
+            intro: 'Practice electrical safety procedures in a virtual lab. Built for Meta Quest 3 in Unreal Engine 5, with desktop and mixed reality support.'
+        },
         title: 'ESAMTAC: Electrician Virtual Training Lab',
         category: 'xr',
-        featured: true,
         org: 'ProtoGen',
         year: '2025–present',
         summary: 'High-fidelity VR simulations of hazard mitigation and electrical safety procedures, running standalone on Meta Quest 3 and extended to desktop and mixed reality from one codebase.',
@@ -218,9 +230,15 @@ const PROJECTS = [
     },
     {
         id: 'microgrid-planner',
+        feature: {
+            order: 0,
+            art: 'images/gallery/wind.webp',
+            title: 'Microgrid Planner',
+            medium: 'WebXR · Energy simulation',
+            intro: 'Build a working microgrid on a tabletop map. Mix wind, solar, and batteries, then see how the grid responds to changing weather.'
+        },
         title: 'Microgrid Planner',
         category: 'xr',
-        featured: true,
         cover: { src: 'images/web/microgrid-planner.jpg', alt: 'Microgrid Planner tabletop map and energy simulation from the demo' },
         summary: 'A tabletop WebXR planner for building and simulating microgrids on real maps with buildings, terrain, and elevation. Combine solar, wind, batteries, and generators, then explore generation and demand across time and weather conditions.',
         tools: ['WebXR', '3D maps', 'Terrain / elevation', 'Energy simulation'],
@@ -394,9 +412,15 @@ const PROJECTS = [
     },
     {
         id: 'page-studio-xr',
+        feature: {
+            order: 2,
+            art: 'images/gallery/studio.webp',
+            title: 'Page Studio',
+            medium: 'Mixed reality · Design tools',
+            intro: 'Build a website on your desk and preview it on life-size screens around the room. Winner of Best Agentic Interaction at Meta VR Start 2026.'
+        },
         title: 'Page Studio',
         category: 'xr',
-        featured: true,
         org: 'Meta VR Start Developer Competition 2026 (Winner, Best Agentic Interaction)',
         year: '2026',
         cover: { src: 'images/web/page-studio-winner.jpg', alt: 'Page Studio winner card: Best Agentic Interaction, Meta VR Start Developer Competition 2026' },

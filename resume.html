@@ -8,12 +8,12 @@
     <meta name="description" content="Resume of Matthew Neuffer, XR Specialist: VR, AR, and mixed reality in Unreal Engine 5, Unity, and OpenXR.">
     <link rel="icon" href="images/MN.jpg">
     <script>
-        try { if (localStorage.getItem('theme') !== 'light') document.documentElement.dataset.theme = 'dark'; } catch (e) { document.documentElement.dataset.theme = 'dark'; }
+        try { if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch (e) { }
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..800;1,400..800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=20261212">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css?v=20261212-gallery">
     <!-- Matomo -->
     <script>
         var _paq = window._paq = window._paq || [];
@@ -33,22 +33,20 @@
 <body>
     <header class="site-nav">
         <div class="nav-inner">
-            <a class="nav-name" href="index.html">
-                <svg viewBox="0 0 52 32" width="44" aria-hidden="true"><path fill="currentColor" d="M0 30 7 2h6l5 15L30 2h6l-7 28h-6l4-16-11 13-5-13-4 16zM37 7l6 12 4-17h5l-7 28h-5l-6-12z"/></svg>
-                Matthew Neuffer
+            <a class="nav-name" href="index.html#work">
+                <svg viewBox="0 0 48 44" width="45" aria-hidden="true" fill="currentColor">
+                    <circle cx="32" cy="11" r="7"/>
+                    <path d="M1 37 18 6l12 22 6-10 11 19H1zm9-5h16l-8-15z" fill-rule="evenodd"/>
+                </svg>
+                <span>Matthew Neuffer<small>XR Developer</small></span>
             </a>
             <nav class="nav-links" id="nav-links" aria-label="Main">
-                <a href="index.html#work">Work</a>
-                <a href="index.html#index">Index</a>
+                <a href="index.html#work">Selected work</a>
+                <a href="index.html#index">Archive</a>
                 <a href="index.html#about">About</a>
-                <a href="index.html#experience">Experience</a>
                 <a href="resume.html" aria-current="page">Resume</a>
-                <a class="contact-nav" href="index.html#contact">Contact <span aria-hidden="true">↗</span></a>
             </nav>
-            <button class="theme-toggle" type="button" aria-label="Switch to dark theme">
-                <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
-                <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-            </button>
+            <a class="contact-nav" href="index.html#contact">Contact <span aria-hidden="true">↗</span></a>
             <button class="nav-toggle" type="button" aria-controls="nav-links" aria-expanded="false">Menu</button>
         </div>
     </header>
@@ -201,9 +199,13 @@
     <footer class="site-footer">
         <p>&copy; <span data-year>2026</span> Matthew Neuffer</p>
         <p>Boston, MA</p>
+        <button class="theme-toggle" type="button" aria-label="Switch to dark theme">
+            <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </button>
     </footer>
 
-    <script src="script.js?v=20261212"></script>
+    <script src="script.js?v=20261212-gallery"></script>
 </body>
 
 </html>

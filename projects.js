@@ -39,6 +39,14 @@ const PROJECTS = [
     // ───────────────────────────── VR & MR
     {
         id: 'mattseye',
+        feature: {
+            order: 0,
+            art: 'images/gallery/mattseye.webp',
+            title: 'MattsEye',
+            medium: 'Mixed reality · Spatial mapping',
+            intro: 'A shared 3D map built from multiple points of view. MattsEye brings iPhone scans and Meta Quest 3 headsets together in one live environment.',
+            showDemo: true
+        },
         title: 'MattsEye',
         category: 'xr',
         cover: { src: 'images/web/mattseye.png', alt: 'MattsEye title card with compass markings and a circular shared-space dial' },
@@ -80,7 +88,7 @@ const PROJECTS = [
     {
         id: 'sneak-a-snack',
         feature: {
-            order: 1,
+            order: 2,
             art: 'images/gallery/camp.webp',
             title: 'Sneak-A-Snack',
             medium: 'Meta Quest · Co-op game',
@@ -144,7 +152,7 @@ const PROJECTS = [
     {
         id: 'electrician-training-lab',
         feature: {
-            order: 3,
+            order: 4,
             art: 'images/gallery/lab.webp',
             title: 'Electrician Training Lab',
             medium: 'Virtual reality · Training',
@@ -231,7 +239,7 @@ const PROJECTS = [
     {
         id: 'microgrid-planner',
         feature: {
-            order: 0,
+            order: 1,
             art: 'images/gallery/wind.webp',
             title: 'Microgrid Planner',
             medium: 'WebXR · Energy simulation',
@@ -413,7 +421,7 @@ const PROJECTS = [
     {
         id: 'page-studio-xr',
         feature: {
-            order: 2,
+            order: 3,
             art: 'images/gallery/studio.webp',
             title: 'Page Studio',
             medium: 'Mixed reality · Design tools',

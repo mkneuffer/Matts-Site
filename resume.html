@@ -13,7 +13,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=20261212-gallery">
+    <link rel="stylesheet" href="styles.css?v=20261212-coast">
     <!-- Matomo -->
     <script>
         var _paq = window._paq = window._paq || [];
@@ -51,13 +51,13 @@
         </div>
     </header>
 
-    <main class="doc">
+    <main class="doc resume">
         <header class="doc-head">
             <div>
+                <p class="medium">Resume · Boston, MA</p>
                 <h1>Matthew Neuffer</h1>
-                <p class="role">XR Specialist, spatial computing and interactive development</p>
+                <p class="role">XR Specialist in spatial computing and interactive development</p>
                 <ul class="doc-contact">
-                    <li>Boston, MA</li>
                     <li><a href="mailto:matthewneuffer@gmail.com">matthewneuffer@gmail.com</a></li>
                     <li><a href="tel:+19089142894">908-914-2894</a></li>
                     <li><a href="https://www.linkedin.com/in/matthewneuffer">linkedin.com/in/matthewneuffer</a></li>
@@ -66,134 +66,154 @@
             <a class="button" href="Resume/Matthew Neuffer Resume.pdf" download>Download PDF</a>
         </header>
 
-        <section class="doc-section">
-            <h2>Summary</h2>
+        <div class="reading">
+            <nav class="chapters" aria-label="On this page">
+                <a href="#summary">Summary</a>
+                <a href="#experience">Experience</a>
+                <a href="#projects">Projects</a>
+                <a href="#skills">Skills</a>
+                <a href="#education">Education</a>
+            </nav>
             <div>
-                <p>XR Specialist focused on high-fidelity 3D training simulations, data visualization, and AR applications in Unreal Engine 5, Unity, and OpenXR. I deliver end-to-end XR systems across headset platforms, learning management integration, APIs, and cloud services, working in multidisciplinary Agile teams.</p>
-            </div>
-        </section>
+                <section class="doc-section" id="summary">
+                    <h2>Summary</h2>
+                    <div>
+                        <p>XR Specialist focused on high-fidelity 3D training simulations, data visualization, and AR applications in Unreal Engine 5, Unity, and OpenXR. I deliver end-to-end XR systems across headset platforms, learning management integration, APIs, and cloud services, working in multidisciplinary Agile teams.</p>
+                    </div>
+                </section>
 
-        <section class="doc-section">
-            <h2>Experience</h2>
-            <div>
-                <div class="entry">
-                    <div class="entry-head">
-                        <h3>XR Specialist, ProtoGen Inc.</h3>
-                        <span class="when">Mar 2025 – present</span>
+                <section class="doc-section" id="experience">
+                    <h2>Experience</h2>
+                    <div>
+                        <div class="entry">
+                            <div class="entry-head">
+                                <h3>XR Specialist, ProtoGen Inc.</h3>
+                                <span class="when">Mar 2025 – present</span>
+                            </div>
+                            <p class="where">Remote</p>
+                            <ul>
+                                <li>Develop the Electrician Virtual Training Lab in Unreal Engine 5 and OpenXR, delivering high-fidelity VR simulations of hazard mitigation and safety procedures on Meta Quest.</li>
+                                <li>Optimize CPU/GPU performance across desktop and Meta Quest 3 mobile hardware, extending a shared codebase to support VR, desktop, and mixed reality.</li>
+                                <li>Engineered an end-to-end learning management system for content delivery and trainee performance review; integrated the VR applications through custom APIs and LMS/LRS connections.</li>
+                            </ul>
+                        </div>
+                        <div class="entry">
+                            <div class="entry-head">
+                                <h3>XR Specialist, The Global Lab at WPI</h3>
+                                <span class="when">Oct 2024 – Aug 2025</span>
+                            </div>
+                            <p class="where">Worcester, MA</p>
+                            <ul>
+                                <li>Built an interactive VR data visualization in Unity, translating AI environmental impact data into a 3D experience for non-technical audiences.</li>
+                                <li>Researched current VR/MR hardware and SDKs to guide lab development decisions.</li>
+                                <li>Curated AR, VR, and MR development resources for students and faculty across disciplines.</li>
+                            </ul>
+                        </div>
+                        <div class="entry">
+                            <div class="entry-head">
+                                <h3>Web/3D Designer &amp; Technology Developer, Robert Corio Designs</h3>
+                                <span class="when">Jun 2023 – Aug 2024</span>
+                            </div>
+                            <p class="where">Providence, RI</p>
+                            <ul>
+                                <li>Prototyped hardware-software integrations to display 3D jewelry assets on Looking Glass holographic displays.</li>
+                                <li>Designed and built an online jewelry configurator and three custom brand websites.</li>
+                                <li>Used WebGI to visualize custom-designed rings in real-time 3D, increasing customer engagement.</li>
+                                <li>Developed an interactive render database with user-facing search, reducing render turnaround time by 75%.</li>
+                            </ul>
+                        </div>
+                        <div class="entry">
+                            <div class="entry-head">
+                                <h3>AR/Design Intern, WingLee Creative</h3>
+                                <span class="when">Jul 2018 – Aug 2018</span>
+                            </div>
+                            <p class="where">Hitchin, United Kingdom</p>
+                            <ul>
+                                <li>Developed marketing solutions integrating augmented reality for client campaigns.</li>
+                            </ul>
+                        </div>
                     </div>
-                    <p class="where">Remote</p>
-                    <ul>
-                        <li>Develop the Electrician Virtual Training Lab in Unreal Engine 5 and OpenXR, delivering high-fidelity VR simulations of hazard mitigation and safety procedures on Meta Quest.</li>
-                        <li>Optimize CPU/GPU performance across desktop and Meta Quest 3 mobile hardware, extending a shared codebase to support VR, desktop, and mixed reality.</li>
-                        <li>Engineered an end-to-end learning management system for content delivery and trainee performance review; integrated the VR applications through custom APIs and LMS/LRS connections.</li>
-                    </ul>
-                </div>
-                <div class="entry">
-                    <div class="entry-head">
-                        <h3>XR Specialist, The Global Lab at WPI</h3>
-                        <span class="when">Oct 2024 – Aug 2025</span>
-                    </div>
-                    <p class="where">Worcester, MA</p>
-                    <ul>
-                        <li>Built an interactive VR data visualization in Unity, translating AI environmental impact data into a 3D experience for non-technical audiences.</li>
-                        <li>Researched current VR/MR hardware and SDKs to guide lab development decisions.</li>
-                        <li>Curated AR, VR, and MR development resources for students and faculty across disciplines.</li>
-                    </ul>
-                </div>
-                <div class="entry">
-                    <div class="entry-head">
-                        <h3>Web/3D Designer &amp; Technology Developer, Robert Corio Designs</h3>
-                        <span class="when">Jun 2023 – Aug 2024</span>
-                    </div>
-                    <p class="where">Providence, RI</p>
-                    <ul>
-                        <li>Prototyped hardware-software integrations to display 3D jewelry assets on Looking Glass holographic displays.</li>
-                        <li>Designed and built an online jewelry configurator and three custom brand websites.</li>
-                        <li>Used WebGI to visualize custom-designed rings in real-time 3D, increasing customer engagement.</li>
-                        <li>Developed an interactive render database with user-facing search, reducing render turnaround time by 75%.</li>
-                    </ul>
-                </div>
-                <div class="entry">
-                    <div class="entry-head">
-                        <h3>AR/Design Intern, WingLee Creative</h3>
-                        <span class="when">Jul 2018 – Aug 2018</span>
-                    </div>
-                    <p class="where">Hitchin, United Kingdom</p>
-                    <ul>
-                        <li>Developed marketing solutions integrating augmented reality for client campaigns.</li>
-                    </ul>
-                </div>
-            </div>
-        </section>
+                </section>
 
-        <section class="doc-section">
-            <h2>Projects</h2>
-            <div>
-                <div class="entry">
-                    <div class="entry-head">
-                        <h3><a href="index.html#project/vr-framework-webxr-pipeline">Custom VR framework and development pipelines</a></h3>
-                        <span class="when">Claude Code, Codex, WebXR</span>
+                <section class="doc-section" id="projects">
+                    <h2>Projects</h2>
+                    <div>
+                        <div class="entry">
+                            <div class="entry-head">
+                                <h3><a href="index.html#project/mattseye">MattsEye</a></h3>
+                                <span class="when">Unity, iPhone, Meta Quest 3</span>
+                            </div>
+                            <ul>
+                                <li>Built a shared 3D mapping system that combines spatial scans from phones and headsets in a live environment with a tabletop map and web dashboard.</li>
+                            </ul>
+                        </div>
+                        <div class="entry">
+                            <div class="entry-head">
+                                <h3><a href="index.html#project/vr-framework-webxr-pipeline">Custom VR framework and development pipelines</a></h3>
+                                <span class="when">Claude Code, Codex, WebXR</span>
+                            </div>
+                            <ul>
+                                <li>Built VR and learning development pipelines with Claude Code and Codex, plus custom framework extensions.</li>
+                                <li>Built a WebXR packaging pipeline that improves CPU/GPU performance and enables the maximum supported refresh rate on Meta Quest 3.</li>
+                            </ul>
+                        </div>
+                        <div class="entry">
+                            <div class="entry-head">
+                                <h3><a href="index.html#project/spi-glass">SPI-Glass</a></h3>
+                                <span class="when">Unity, Niantic Lightship ARDK</span>
+                            </div>
+                            <ul>
+                                <li>Engineered a multiplayer AR experience combining spatial computing with interactive storytelling, gameplay systems, UI, and real-time networked interactions.</li>
+                            </ul>
+                        </div>
+                        <div class="entry">
+                            <div class="entry-head">
+                                <h3><a href="index.html#project/blair-ar-tour">Blair AR Tour</a> and <a href="index.html#project/conserve-africa">Conserve AfRica</a></h3>
+                                <span class="when">Unity, Vuforia SDK</span>
+                            </div>
+                            <ul>
+                                <li>Built a mobile AR campus tour for Blair Academy on Android and iOS, delivering 3D building content through image and marker tracking.</li>
+                                <li>Developed a mobile AR scavenger hunt promoting conservation awareness through interactive 3D content.</li>
+                            </ul>
+                        </div>
+                        <div class="entry">
+                            <p class="where">Also ask me about: MR golf simulator, Anduril EagleEye clone, MR microgrid planner, Buffalo Trace / Warehouse H tour demo.</p>
+                        </div>
                     </div>
-                    <ul>
-                        <li>Built VR and learning development pipelines with Claude Code and Codex, plus custom framework extensions.</li>
-                        <li>Built a WebXR packaging pipeline that improves CPU/GPU performance and enables the maximum supported refresh rate on Meta Quest 3.</li>
-                    </ul>
-                </div>
-                <div class="entry">
-                    <div class="entry-head">
-                        <h3><a href="index.html#project/spi-glass">SPI-Glass</a></h3>
-                        <span class="when">Unity, Niantic Lightship ARDK</span>
-                    </div>
-                    <ul>
-                        <li>Engineered a multiplayer AR experience combining spatial computing with interactive storytelling, gameplay systems, UI, and real-time networked interactions.</li>
-                    </ul>
-                </div>
-                <div class="entry">
-                    <div class="entry-head">
-                        <h3><a href="index.html#project/blair-ar-tour">Blair AR Tour</a> and <a href="index.html#project/conserve-africa">Conserve AfRica</a></h3>
-                        <span class="when">Unity, Vuforia SDK</span>
-                    </div>
-                    <ul>
-                        <li>Built a mobile AR campus tour for Blair Academy on Android and iOS, delivering 3D building content through image and marker tracking.</li>
-                        <li>Developed a mobile AR scavenger hunt promoting conservation awareness through interactive 3D content.</li>
-                    </ul>
-                </div>
-                <div class="entry">
-                    <p class="where">Also ask me about: MR golf simulator, Anduril EagleEye clone, MR microgrid planner, Buffalo Trace / Warehouse H tour demo.</p>
-                </div>
-            </div>
-        </section>
+                </section>
 
-        <section class="doc-section">
-            <h2>Skills</h2>
-            <dl class="specs">
-                <dt>XR development</dt><dd>Unity, Unreal Engine 5, OpenXR, WebXR, Apple Xcode, Reality Composer</dd>
-                <dt>Platforms</dt><dd>Meta Quest 3, Apple Vision Pro, desktop, Android, iOS</dd>
-                <dt>Languages</dt><dd>C++, C, Java, Python, SQL</dd>
-                <dt>Cloud and APIs</dt><dd>AWS, Cloudflare, Railway; custom APIs, LMS/LRS integration, Stripe API</dd>
-                <dt>3D and design</dt><dd>Blender, Maya, 3ds Max, ZBrush, WebGI, CAD, Adobe Creative Suite</dd>
-                <dt>Interactive systems</dt><dd>TouchDesigner, full-stack development, UI/UX, human-computer interaction, Tableau</dd>
-                <dt>AI tools</dt><dd>Claude Code, Codex</dd>
-                <dt>Practice</dt><dd>Agile development, systems engineering</dd>
-            </dl>
-        </section>
+                <section class="doc-section" id="skills">
+                    <h2>Skills</h2>
+                    <dl class="specs">
+                        <dt>XR development</dt><dd>Unity, Unreal Engine 5, OpenXR, WebXR, Apple Xcode, Reality Composer</dd>
+                        <dt>Platforms</dt><dd>Meta Quest 3, Apple Vision Pro, desktop, Android, iOS</dd>
+                        <dt>Languages</dt><dd>C++, C, Java, Python, SQL</dd>
+                        <dt>Cloud and APIs</dt><dd>AWS, Cloudflare, Railway; custom APIs, LMS/LRS integration, Stripe API</dd>
+                        <dt>3D and design</dt><dd>Blender, Maya, 3ds Max, ZBrush, WebGI, CAD, Adobe Creative Suite</dd>
+                        <dt>Interactive systems</dt><dd>TouchDesigner, full-stack development, UI/UX, human-computer interaction, Tableau</dd>
+                        <dt>AI tools</dt><dd>Claude Code, Codex</dd>
+                        <dt>Practice</dt><dd>Agile development, systems engineering</dd>
+                    </dl>
+                </section>
 
-        <section class="doc-section">
-            <h2>Education</h2>
-            <div>
-                <div class="entry">
-                    <div class="entry-head">
-                        <h3>Worcester Polytechnic Institute</h3>
-                        <span class="when">Aug 2021 – May 2025</span>
+                <section class="doc-section" id="education">
+                    <h2>Education</h2>
+                    <div>
+                        <div class="entry">
+                            <div class="entry-head">
+                                <h3>Worcester Polytechnic Institute</h3>
+                                <span class="when">Aug 2021 – May 2025</span>
+                            </div>
+                            <p class="where">B.S. Interactive Media and Game Design. Dean's List.</p>
+                            <ul>
+                                <li>Alpha Tau Omega: Vice President, Secretary, Social Media Chair</li>
+                                <li>Interfraternity Council: Director of Marketing</li>
+                            </ul>
+                        </div>
                     </div>
-                    <p class="where">B.S. Interactive Media and Game Design. Dean's List.</p>
-                    <ul>
-                        <li>Alpha Tau Omega: Vice President, Secretary, Social Media Chair</li>
-                        <li>Interfraternity Council: Director of Marketing</li>
-                    </ul>
-                </div>
+                </section>
             </div>
-        </section>
+        </div>
     </main>
 
     <footer class="site-footer">
@@ -205,7 +225,7 @@
         </button>
     </footer>
 
-    <script src="script.js?v=20261212-gallery"></script>
+    <script src="script.js?v=20261212-coast"></script>
 </body>
 
 </html>

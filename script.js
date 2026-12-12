@@ -36,6 +36,22 @@
         document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
     }
 
+    const chapters = Array.from(document.querySelectorAll('.chapters a'));
+    if (chapters.length) {
+        const sections = chapters.map(link => document.querySelector(link.hash));
+        function markChapter() {
+            const threshold = document.querySelector('.site-nav').offsetHeight + 48;
+            const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+            const active = atEnd ? sections.length - 1 : Math.max(0, sections.filter(section => section.getBoundingClientRect().top <= threshold).length - 1);
+            chapters.forEach((link, i) => {
+                if (i === active) link.setAttribute('aria-current', 'location');
+                else link.removeAttribute('aria-current');
+            });
+        }
+        markChapter();
+        window.addEventListener('scroll', markChapter, {passive: true});
+    }
+
     document.querySelectorAll('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); });
 })();
 
@@ -84,7 +100,7 @@
     const frames = stage.querySelector('.frames');
     let current = 0;
 
-    stories.forEach(({title, feature}, i) => {
+    stories.forEach(({title, feature, cover}, i) => {
         const image = new Image();
         image.alt = '';
         image.src = feature.art;
@@ -92,7 +108,14 @@
         const frame = document.createElement('button');
         frame.type = 'button';
         frame.setAttribute('aria-label', title);
-        frame.append(image.cloneNode());
+        if (cover) {
+            const thumbnail = new Image();
+            thumbnail.src = cover.src;
+            thumbnail.alt = '';
+            frame.append(thumbnail);
+        } else {
+            frame.textContent = pad(i + 1);
+        }
         frame.addEventListener('click', () => show(i));
         frames.append(frame);
     });
@@ -100,7 +123,10 @@
 
     function show(index) {
         current = (index + stories.length) % stories.length;
-        const {id, feature} = stories[current];
+        const {id, feature, links} = stories[current];
+        const watch = stage.querySelector('.watch');
+        watch.hidden = !feature.showDemo;
+        if (feature.showDemo) watch.href = links[0].href;
         stage.dataset.project = id;
         stage.querySelector('.medium').textContent = feature.medium;
         stage.querySelector('h1').textContent = feature.title;
@@ -135,6 +161,11 @@
     const grid = document.getElementById('project-grid');
     const filters = document.getElementById('filters');
     if (grid) {
+        const layout = document.querySelector('.layout');
+        layout.addEventListener('click', () => {
+            const compact = grid.classList.toggle('compact');
+            layout.setAttribute('aria-pressed', String(compact));
+        });
         grid.innerHTML = PROJECTS.map((p) => {
             const thumb = p.cover
                 ? `<img src="${esc(p.cover.src)}" alt="" loading="lazy"${p.cover.fit === 'contain' ? ' data-fit="contain"' : ''}>`

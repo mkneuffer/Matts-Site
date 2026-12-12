@@ -8,8 +8,8 @@
     <meta name="description" content="Matthew Neuffer builds VR training simulations, mixed reality, and AR applications in Unreal Engine 5, Unity, and OpenXR.">
     <meta property="og:title" content="Matthew Neuffer, XR developer">
     <meta property="og:description" content="VR training simulations, mixed reality, and AR in Unreal Engine 5, Unity, and OpenXR.">
-    <meta property="og:image" content="https://matthewneuffer.com/images/gallery/wind.webp">
-    <link rel="preload" as="image" href="images/gallery/wind.webp">
+    <meta property="og:image" content="https://matthewneuffer.com/images/web/mattseye.png">
+    <link rel="preload" as="image" href="images/gallery/mattseye.webp">
     <link rel="icon" href="images/MN.jpg">
     <script>
         try { if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch (e) { }
@@ -17,7 +17,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=20261212-gallery">
+    <link rel="stylesheet" href="styles.css?v=20261212-coast">
     <script type="importmap">
         {
             "imports": {
@@ -74,7 +74,10 @@
                     <h1></h1>
                     <p class="intro"></p>
                 </div>
-                <button class="open-story" type="button">View project <span aria-hidden="true">↗</span></button>
+                <div class="story-actions">
+                    <button class="open-story" type="button">View project <span aria-hidden="true">↗</span></button>
+                    <a class="watch" target="_blank" rel="noopener" hidden>Watch demo</a>
+                </div>
             </div>
             <div class="controls">
                 <div class="steppers">
@@ -87,9 +90,10 @@
         </section>
 
         <section class="section" id="about" aria-labelledby="about-title">
-            <header class="section-head">
+            <header class="panorama">
+                <p class="medium">XR developer · Boston, MA</p>
                 <h1 id="about-title">Matthew Neuffer</h1>
-                <p>XR developer based in Boston, MA</p>
+                <a class="button" href="resume.html">View resume ↗</a>
             </header>
             <div class="about">
                 <div class="portrait" data-portrait data-alt-src="images/web/headshot-2.jpg">
@@ -97,8 +101,9 @@
                     <canvas aria-hidden="true"></canvas>
                 </div>
                 <div class="about-copy">
+                    <h2>About me</h2>
                     <p>I'm an XR Specialist at ProtoGen, where I build the Electrician Virtual Training Lab in Unreal Engine&nbsp;5 and the learning platform behind it. Before that I built VR data visualization at the Global Lab at WPI and real-time 3D jewelry tools at Robert Corio Designs.</p>
-                    <p>My work sits where headsets meet everything else: performance on standalone hardware, mixed reality that fits the room it's in, and the APIs, LMS/LRS connections, and cloud services that make training measurable.</p>
+                    <p>I optimize simulations for standalone headsets and design mixed reality experiences that fit the room around you. I also connect training apps to learning platforms through APIs and cloud services so instructors can review trainee performance.</p>
                     <p>I studied Interactive Media and Game Design at Worcester Polytechnic Institute and live in Boston.</p>
                     <div class="profile-links">
                         <button class="button demo" type="button" aria-haspopup="dialog">Explore 3D scene</button>
@@ -111,7 +116,13 @@
         <section class="section" id="index" aria-labelledby="index-title">
             <header class="section-head">
                 <h1 id="index-title">Archive</h1>
-                <input type="search" id="project-search" placeholder="Search projects, tools, or organizations" aria-label="Search projects, tools, or organizations" aria-controls="project-grid">
+                <div class="archive-tools">
+                    <input type="search" id="project-search" placeholder="Search projects or tools" aria-label="Search projects, tools, or organizations" aria-controls="project-grid">
+                    <button class="layout" type="button" aria-label="Compact list" aria-pressed="false" aria-controls="project-grid">
+                        <svg viewBox="0 0 20 20" width="20" aria-hidden="true" stroke="currentColor" stroke-width="1.7"><path d="M1 4h3m3 0h12M1 10h3m3 0h12M1 16h3m3 0h12"/></svg>
+                        List
+                    </button>
+                </div>
             </header>
             <div class="filters" role="group" aria-label="Filter projects by type" id="filters"></div>
             <p id="search-status" role="status"></p>
@@ -232,8 +243,8 @@
         <div class="sheet-inner" id="sheet-inner"></div>
     </dialog>
 
-    <script src="projects.js?v=20261212-gallery"></script>
-    <script src="script.js?v=20261212-gallery"></script>
+    <script src="projects.js?v=20261212-coast"></script>
+    <script src="script.js?v=20261212-coast"></script>
 
 </body>
 

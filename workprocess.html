@@ -13,7 +13,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=20261212-gallery">
+    <link rel="stylesheet" href="styles.css?v=20261212-coast">
     <!-- Matomo -->
     <script>
         var _paq = window._paq = window._paq || [];
@@ -51,123 +51,87 @@
         </div>
     </header>
 
-    <main class="doc">
+    <main class="doc process">
         <header class="doc-head">
             <div>
+                <p class="medium">Case study · The Global Lab at WPI</p>
                 <h1>Impact of AI in VR</h1>
-                <p class="role">Process write-up: VR visualization of the impact of AI, The Global Lab at WPI</p>
+                <p class="role">How we used virtual reality to show the water, energy, and emissions behind AI.</p>
             </div>
             <a class="button" href="index.html#project/impact-of-ai">Project overview</a>
         </header>
 
-        <section class="doc-section" id="introduction">
-            <h2>Introduction</h2>
+        <div class="reading">
+            <nav class="chapters" aria-label="On this page">
+                <a href="#introduction">Introduction</a>
+                <a href="#planning">Planning</a>
+                <a href="#tools">Tools</a>
+                <a href="#tasks">Project stages</a>
+                <a href="#progress">Milestones</a>
+                <a href="#data">Data and assets</a>
+                <a href="#implementation">Implementation</a>
+                <a href="#quality">Testing</a>
+                <a href="#obstacles">Challenges</a>
+                <a href="#lessons">Lessons learned</a>
+                <a href="#conclusion">Conclusion</a>
+            </nav>
             <div>
-                <p>The goal of this VR experience was to help users understand AI's workings, focusing on environmental impacts like water usage, electricity consumption, and emissions. This project aimed to educate users and provide actionable insights into mitigating these impacts.</p>
-            </div>
-        </section>
+                <section class="doc-section" id="introduction">
+                    <h2>Introduction</h2>
+                    <div><p>How do you show someone the environmental cost of AI when water consumption, electricity use, and emissions are usually hidden from view? At the Global Lab at WPI, we built a VR experience to make those costs visible and help people explore ways to reduce them.</p></div>
+                </section>
 
-        <section class="doc-section" id="planning">
-            <h2>Initial Planning and Requirement Analysis</h2>
-            <div>
-                <ul>
-                <li>Engaged stakeholders to define objectives, incorporating feedback from WPI stakeholders, supervisors, and public sentiment.</li>
-                <li>Analyzed knowledge gaps and aligned with WPI Global Lab’s educational goals.</li>
-                <li>Defined project scope focusing on environmental visualization, AI functionality, and user engagement.</li>
-                </ul>
-            </div>
-        </section>
+                <section class="doc-section" id="planning">
+                    <h2>Planning</h2>
+                    <div><p>Feedback from WPI stakeholders and supervisors helped define the learning goals. We also considered public perceptions of AI and identified gaps in what visitors might know about its environmental impact.</p></div>
+                </section>
 
-        <section class="doc-section" id="tools">
-            <h2>Tools & Technologies</h2>
-            <div>
-                <ul>
-                <li><b>Hardware:</b> Meta Quest 3 selected for its standalone VR application support and versatility.</li>
-                <li><b>Software:</b> Unity chosen for rapid prototyping and OpenXR SDK for cross-platform compatibility.</li>
-                <li><b>Visualization Techniques:</b> Best practices in VR visualization to make abstract concepts tangible and actionable.</li>
-                </ul>
-            </div>
-        </section>
+                <section class="doc-section" id="tools">
+                    <h2>Tools</h2>
+                    <div><p>We chose Meta Quest 3 so the experience could run without a connected computer. Unity let us prototype quickly, and OpenXR gave us a path to support other headsets.</p></div>
+                </section>
 
-        <section class="doc-section" id="tasks">
-            <h2>Task Breakdown</h2>
-            <div>
-                <ul>
-                <li>Stages: Research, visualization design, iterative feature development.</li>
-                <li>Milestones: Key demos tied to stakeholder feedback and feature testing.</li>
-                </ul>
-            </div>
-        </section>
+                <section class="doc-section" id="tasks">
+                    <h2>Project stages</h2>
+                    <div><p>We split the work into research, visualization design, and feature development. Each milestone included a demo so stakeholders could react to the experience while we still had time to change it.</p></div>
+                </section>
 
-        <section class="doc-section" id="progress">
-            <h2>Progress Tracking and Milestones</h2>
-            <div>
-                <ul>
-                <li>Maintained progress spreadsheet with tasks, deadlines, and progress bars.</li>
-                <li>Delivered regular demos for supervisor feedback and guided iterative improvements.</li>
-                </ul>
-            </div>
-        </section>
+                <section class="doc-section" id="progress">
+                    <h2>Milestones</h2>
+                    <div><p>I tracked tasks and deadlines in a shared spreadsheet. Regular demos gave my supervisor a chance to flag problems and helped me decide what to tackle in the next iteration.</p></div>
+                </section>
 
-        <section class="doc-section" id="data">
-            <h2>Data and Asset Management</h2>
-            <div>
-                <ul>
-                <li>Collaborated with partners to source data from research papers and reports.</li>
-                <li>Organized assets in shared drives and used tools like Blender and ZBrush for 3D modeling.</li>
-                </ul>
-            </div>
-        </section>
+                <section class="doc-section" id="data">
+                    <h2>Data and assets</h2>
+                    <div><p>We worked with partners to gather data from research papers and reports. We kept project assets on shared drives and modeled the 3D elements in Blender and ZBrush.</p></div>
+                </section>
 
-        <section class="doc-section" id="implementation">
-            <h2>Implementation and Technical Details</h2>
-            <div>
-                <ul>
-                <li>Overcame challenges in scaling VR environments for large datasets.</li>
-                <li>Implemented optimizations using prefabs and reusable scripts for modular development.</li>
-                <li>Enhanced performance for smooth, high-quality VR experiences.</li>
-                </ul>
-            </div>
-        </section>
+                <section class="doc-section" id="implementation">
+                    <h2>Implementation</h2>
+                    <div><p>As the datasets grew, the VR environments became harder to scale. I used Unity prefabs and reusable scripts to build scenes from modular components and improve performance on the standalone headset.</p></div>
+                </section>
 
-        <section class="doc-section" id="quality">
-            <h2>Quality Assurance and Testing</h2>
-            <div>
-                <ul>
-                <li>Iterative testing with internal and external users.</li>
-                <li>Functional testing conducted at key milestones.</li>
-                <li>Feedback loops informed improvements and ensured objectives were met.</li>
-                </ul>
-            </div>
-        </section>
+                <section class="doc-section" id="quality">
+                    <h2>Testing</h2>
+                    <div><p>We tested functionality at each milestone and invited people both inside and outside the team to try the experience. We used their feedback to check whether the visualizations communicated the intended concepts and to guide revisions.</p></div>
+                </section>
 
-        <section class="doc-section" id="obstacles">
-            <h2>Obstacle Management and Change Handling</h2>
-            <div>
-                <ul>
-                <li>Addressed challenges in translating complex AI systems into interactive elements.</li>
-                <li>Adapted to changes in SDK and hardware requirements as needed.</li>
-                </ul>
-            </div>
-        </section>
+                <section class="doc-section" id="obstacles">
+                    <h2>Challenges</h2>
+                    <div><p>Turning abstract AI concepts into interactions was one of the hardest design problems. We also had to adapt the application as SDK and hardware requirements changed.</p></div>
+                </section>
 
-        <section class="doc-section" id="lessons">
-            <h2>Retrospective and Lessons Learned</h2>
-            <div>
-                <ul>
-                <li>Aligned technology with user needs for effective education.</li>
-                <li>Valued stakeholder engagement and iterative feedback.</li>
-                <li>Learned optimization strategies for VR training simulations.</li>
-                </ul>
-            </div>
-        </section>
+                <section class="doc-section" id="lessons">
+                    <h2>Lessons learned</h2>
+                    <div><p>Feedback from stakeholders and users helped us connect design decisions to learning goals. The project also taught me optimization techniques I could apply to VR training simulations.</p></div>
+                </section>
 
-        <section class="doc-section" id="conclusion">
-            <h2>Conclusion</h2>
-            <div>
-                <p>This project showcased the importance of aligning technology with user needs, emphasizing feedback-driven iterations to achieve educational goals effectively in immersive media.</p>
+                <section class="doc-section" id="conclusion">
+                    <h2>Conclusion</h2>
+                    <div><p>The central design question was what visitors should understand when they took off the headset. Returning to that question helped us decide which aspects of AI’s environmental impact to bring into the virtual space.</p></div>
+                </section>
             </div>
-        </section>
+        </div>
     </main>
 
     <footer class="site-footer">
@@ -179,7 +143,7 @@
         </button>
     </footer>
 
-    <script src="script.js?v=20261212-gallery"></script>
+    <script src="script.js?v=20261212-coast"></script>
 </body>
 
 </html>

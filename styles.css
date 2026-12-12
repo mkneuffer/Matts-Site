@@ -11,12 +11,6 @@
     --accent: #285473;
     --on-accent: #ffffff;
 
-    --scene-shade: #c9ced5;
-    --scene-light: #f8f9fa;
-    --scene-ink: #1d232b;
-    --scene-ink-alpha: 0.55;
-    --holo: #285473;
-    --holo-2: #18257a;
 
     --ink: #14222b;
     --edge: clamp(18px, 4.7vw, 100px);
@@ -40,12 +34,6 @@
     --accent: #98caed;
     --on-accent: #061816;
 
-    --scene-shade: #1e2329;
-    --scene-light: #3b424c;
-    --scene-ink: #d6dce4;
-    --scene-ink-alpha: 0.32;
-    --holo: #98caed;
-    --holo-2: #d5fffa;
     color-scheme: dark;
 }
 
@@ -415,71 +403,6 @@ body:not([data-view="index"]) #index { display: none; }
     .story { margin-block: 6px 24vh; }
     .intro { font-size: .875rem; }
     .medium { letter-spacing: .09em; }
-}
-
-.scene {
-    margin: auto;
-    width: min(90vw, 760px);
-    border-radius: 20px;
-    border: 1px solid var(--line);
-    background: var(--bg);
-    color: var(--text);
-    padding: 22px;
-}
-
-.scene::backdrop { background: #010608cb; }
-.scene form {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 16px;
-}
-
-.scene h2 { font-size: 1.25rem; }
-body:has(.scene[open]) { overflow: hidden; }
-.hero-figure:not(.is-ready) { visibility: hidden; height: 0; }
-.hero-canvas { border-radius: 12px; overflow: hidden; }
-
-.hero-canvas {
-    position: relative;
-    aspect-ratio: 5 / 4;
-    max-height: calc(100svh - var(--nav-h) - 140px);
-    min-height: 220px;
-    width: 100%;
-    background: var(--plate);
-}
-
-.hero-canvas canvas {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    cursor: crosshair;
-    touch-action: pan-y;
-    opacity: 0;
-    transition: opacity 0.6s;
-}
-
-.hero-figure.is-ready canvas {
-    opacity: 1;
-}
-
-.hero-figure.is-unavailable {
-    display: none;
-}
-
-.scene-label {
-    margin-top: 14px;
-    padding-right: var(--gutter);
-    font-weight: 500;
-}
-
-.hero-figure figcaption {
-    margin-top: 4px;
-    max-width: 40em;
-    padding-right: var(--gutter);
-    font-size: 0.875rem;
-    color: var(--muted);
 }
 
 /* ───────────────────────────── Sections */
@@ -1329,6 +1252,7 @@ body.has-sheet {
 .portrait { border-radius: 18px; }
 .archive-tools { display: flex; gap: 12px; justify-content: end; }
 .layout {
+    flex-shrink: 0;
     display: flex;
     align-items: center;
     padding: 0 16px;
@@ -1377,6 +1301,55 @@ body.has-sheet {
     .panorama { background-image: linear-gradient(#f8e9d6, transparent 34%), url("images/gallery/boston.webp"); }
     .panorama h1 { font-size: clamp(3rem, 14vw, 4.7rem); }
     .panorama .medium, .process .medium { font-size: .61rem; letter-spacing: .07em; }
+}
+
+/* Archive award feature */
+.winner { grid-column: 1 / -1; }
+.winner .index-row {
+    background: color-mix(in srgb, #e1a33c 10%, var(--bg));
+    border: 1px solid color-mix(in srgb, #c18a30 36%, var(--line));
+    border-radius: 16px;
+    overflow: hidden;
+    align-items: center;
+}
+.index-list:not(.compact) .winner .index-row {
+    display: grid;
+    grid-template-columns: 48% 1fr;
+}
+.winner .index-thumb { aspect-ratio: 16 / 9; margin: 0; border-radius: 0; }
+.award-copy { display: grid; gap: 10px; padding: clamp(20px, 3vw, 48px); }
+.award-label {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #805309;
+    font-size: .82rem;
+    font-weight: 700;
+    letter-spacing: .055em;
+    text-transform: uppercase;
+    line-height: 1.4;
+}
+.award-label svg { flex: none; }
+[data-theme="dark"] .award-label { color: #ffcd75; }
+.index-list:not(.compact) .winner .index-title {
+    font: 400 clamp(3.2rem, 5vw, 5.5rem)/1 var(--serif);
+    letter-spacing: -.035em;
+}
+.winner .index-row:hover .index-title { text-decoration: none; }
+.award-event { color: var(--muted); }
+.award-link { margin-top: 12px; font-weight: 600; font-size: .96rem; }
+.winner .index-row:hover .award-link { text-decoration: underline; }
+.compact .winner .index-row { padding-inline: 12px; }
+.compact .award-copy { gap: 3px; padding: 0; }
+.compact .award-link { display: none; }
+.compact .award-event { font-size: .87rem; }
+@media (max-width: 760px) {
+    .index-list:not(.compact) .winner .index-row { grid-template-columns: 1fr; }
+    .award-label { font-size: .7rem; letter-spacing: .025em; }
+    .award-event { font-size: .95rem; }
+    .award-copy { gap: 8px; }
+    .compact .winner .index-row { grid-template-columns: 1fr 16px; }
+    .compact .winner .index-thumb { display: none; }
 }
 
 /* Reading layouts */

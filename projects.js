@@ -420,6 +420,10 @@ const PROJECTS = [
     },
     {
         id: 'page-studio-xr',
+        archiveAward: {
+            category: 'Best Agentic Interaction',
+            event: '2026 Meta VR Start Developer Competition'
+        },
         feature: {
             order: 3,
             art: 'images/gallery/studio.webp',

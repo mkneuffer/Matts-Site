@@ -158,6 +158,8 @@
     });
 
     // Index
+    // Pin award winners without changing the gallery or project navigation order.
+    const archive = [...PROJECTS].sort((a, b) => Number(!!b.archiveAward) - Number(!!a.archiveAward));
     const grid = document.getElementById('project-grid');
     const filters = document.getElementById('filters');
     if (grid) {
@@ -166,10 +168,27 @@
             const compact = grid.classList.toggle('compact');
             layout.setAttribute('aria-pressed', String(compact));
         });
-        grid.innerHTML = PROJECTS.map((p) => {
+        grid.innerHTML = archive.map((p) => {
             const thumb = p.cover
                 ? `<img src="${esc(p.cover.src)}" alt="" loading="lazy"${p.cover.fit === 'contain' ? ' data-fit="contain"' : ''}>`
                 : `<span class="monogram" aria-hidden="true">${esc(p.title[0])}</span>`;
+            if (p.archiveAward) {
+                const {category, event} = p.archiveAward;
+                return `<li class="winner" data-category="${esc(p.category)}">
+                    <button class="index-row" type="button" data-open="${esc(p.id)}">
+                        <span class="index-thumb">${thumb}</span>
+                        <span class="award-copy">
+                            <span class="award-label">
+                                <svg aria-hidden="true" width="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 3h12v5a6 6 0 0 1-12 0zM6 5H2c0 5 2 7 6 7M18 5h4c0 5-2 7-6 7M12 14v6m-5 1h10"/></svg>
+                                Winner · ${esc(category)}
+                            </span>
+                            <span class="index-title">${esc(p.title)}</span>
+                            <span class="award-event">${esc(event)}</span>
+                            <span class="award-link">View project ↗</span>
+                        </span>
+                    </button>
+                </li>`;
+            }
             return `<li data-category="${esc(p.category)}">
                 <button class="index-row" type="button" data-open="${esc(p.id)}">
                     <span class="index-thumb">${thumb}</span>
@@ -193,7 +212,7 @@
         const search = document.getElementById('project-search');
         const status = document.getElementById('search-status');
         const rows = Array.from(grid.children);
-        const entries = PROJECTS.map(p => [p.title, p.org, p.year, p.summary, typeLabel(p), ...(p.tools || [])].join(' ').toLowerCase());
+        const entries = archive.map(p => [p.title, p.org, p.year, p.summary, typeLabel(p), ...(p.tools || [])].join(' ').toLowerCase());
 
         function updateResults() {
             const category = filters.querySelector('[aria-pressed="true"]').dataset.filter;
@@ -354,8 +373,7 @@
     openFromHash();
 })();
 
-// ───────────────────────────── Portrait: the second photo is revealed by the same scan wave that
-// maps the room in the hero, spreading from where the pointer enters and retracting on leave.
+// Portrait: reveal the second photo in a wave from the pointer.
 
 (function () {
     const el = document.querySelector('[data-portrait]');
@@ -460,25 +478,4 @@
     el.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') go(!on, e); });
 
     new ResizeObserver(size).observe(el);
-})();
-
-
-// Load the interactive room only when requested.
-(function () {
-    const dialog = document.querySelector('.scene');
-    if (!dialog) return;
-    document.querySelector('.demo').addEventListener('click', async () => {
-        dialog.showModal();
-        const status = dialog.querySelector('[role=status]');
-        try {
-            await import('./hero3d.js');
-            if (dialog.querySelector('.is-ready')) {
-                status.hidden = true;
-                return;
-            }
-        } catch {
-            // The external Three.js module may be offline.
-        }
-        status.textContent = 'The scene needs WebGL and an internet connection. Check both and reload to try again.';
-    });
 })();

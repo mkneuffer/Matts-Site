@@ -414,7 +414,8 @@ const PROJECTS = [
         links: [
             { label: 'Watch the demo', href: 'https://youtu.be/Z9LJQmyo1YY' },
             { label: 'Get it on Meta Quest', href: 'https://www.meta.com/s/4weU975eN' },
-            { label: 'Read the Devpost write-up', href: 'https://devpost.com/software/page-studio' }
+            { label: 'Read the Devpost write-up', href: 'https://devpost.com/software/page-studio' },
+            { label: 'Meet the winners (Meta blog)', href: 'https://developers.meta.com/vr/blog/meet-the-winners-meta-vr-start-developer-competition-2026/' }
         ],
         body: [
             { type: 'image', src: 'images/web/page-studio-winner.jpg', alt: 'Page Studio winner card: Best Agentic Interaction, Meta VR Start Developer Competition 2026', caption: 'Page Studio won Best Agentic Interaction at the Meta VR Start Developer Competition 2026.' },

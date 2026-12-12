@@ -61,6 +61,11 @@
     },
     {
       "project": "page-studio-xr",
+      "file": "images/web/page-studio-winner.jpg",
+      "source": "User-provided winner card (Best Agentic Interaction)"
+    },
+    {
+      "project": "page-studio-xr",
       "file": "images/web/page-studio.jpg",
       "source": "Devpost gallery, https://devpost.com/software/page-studio",
       "video": "https://youtu.be/Z9LJQmyo1YY"

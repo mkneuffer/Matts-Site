@@ -397,12 +397,13 @@ const PROJECTS = [
         title: 'Page Studio',
         category: 'xr',
         featured: true,
-        org: 'Meta VR Start Developer Competition 2026',
+        org: 'Meta VR Start Developer Competition 2026 (Winner, Best Agentic Interaction)',
         year: '2026',
-        cover: { src: 'images/web/page-studio.jpg', alt: 'Page Studio in passthrough: a website on a large panel with live phone, tablet, laptop, and monitor previews on a real desk' },
-        summary: 'A hands-first website studio for Meta Quest that uses your room instead of a screen. Build a site on your real desk, see it live on real-size phones, tablets, and monitors at once, and publish it to your phone with a QR code.',
+        cover: { src: 'images/web/page-studio-winner.jpg', alt: 'Page Studio winner card: Best Agentic Interaction, Meta VR Start Developer Competition 2026' },
+        summary: 'Winner of Best Agentic Interaction at the Meta VR Start Developer Competition 2026. A hands-first website studio for Meta Quest that uses your room instead of a screen. Build a site on your real desk, see it live on real-size phones, tablets, and monitors at once, and publish it to your phone with a QR code.',
         tools: ['Unity 6', 'Meta XR SDK', 'Interaction SDK', 'Depth API', 'Spatial anchors', 'Whisper', 'WebXR'],
         specs: [
+            ['Award', 'Best Agentic Interaction, Meta VR Start Developer Competition 2026'],
             ['Platform', 'Meta Quest, Unity 6 (URP) with Meta XR SDK'],
             ['Input', 'Hands only, plus on-device voice'],
             ['Mixed reality', 'Passthrough, desk and wall detection, depth occlusion, spatial anchors, colocation'],
@@ -416,6 +417,7 @@ const PROJECTS = [
             { label: 'Read the Devpost write-up', href: 'https://devpost.com/software/page-studio' }
         ],
         body: [
+            { type: 'image', src: 'images/web/page-studio-winner.jpg', alt: 'Page Studio winner card: Best Agentic Interaction, Meta VR Start Developer Competition 2026', caption: 'Page Studio won Best Agentic Interaction at the Meta VR Start Developer Competition 2026.' },
             { type: 'video', youtube: 'Z9LJQmyo1YY', title: 'Page Studio demo on Meta Quest' },
             { type: 'text', text: 'Sites are opened on phones, foldables, tablets, laptops, wall-size monitors, and more and more inside headsets, but they are still built in one flat window. Page Studio uses what a headset can do that a laptop can’t: show the whole site, on every screen size, all at once and at real size. It’s aimed at small business owners who know what they want to say but not how CSS works, and at freelancers who want clean code to hand over.' },
             { type: 'heading', text: 'Build on your real desk' },

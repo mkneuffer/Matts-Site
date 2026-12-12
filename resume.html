@@ -8,12 +8,12 @@
     <meta name="description" content="Resume of Matthew Neuffer, XR Specialist: VR, AR, and mixed reality in Unreal Engine 5, Unity, and OpenXR.">
     <link rel="icon" href="images/MN.jpg">
     <script>
-        try { if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch (e) { }
+        try { if (localStorage.getItem('theme') !== 'light') document.documentElement.dataset.theme = 'dark'; } catch (e) { document.documentElement.dataset.theme = 'dark'; }
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..800;1,400..800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css?v=20261212">
     <!-- Matomo -->
     <script>
         var _paq = window._paq = window._paq || [];
@@ -33,13 +33,17 @@
 <body>
     <header class="site-nav">
         <div class="nav-inner">
-            <a class="nav-name" href="index.html">Matthew Neuffer</a>
+            <a class="nav-name" href="index.html">
+                <svg viewBox="0 0 52 32" width="44" aria-hidden="true"><path fill="currentColor" d="M0 30 7 2h6l5 15L30 2h6l-7 28h-6l4-16-11 13-5-13-4 16zM37 7l6 12 4-17h5l-7 28h-5l-6-12z"/></svg>
+                Matthew Neuffer
+            </a>
             <nav class="nav-links" id="nav-links" aria-label="Main">
                 <a href="index.html#work">Work</a>
                 <a href="index.html#index">Index</a>
+                <a href="index.html#about">About</a>
                 <a href="index.html#experience">Experience</a>
                 <a href="resume.html" aria-current="page">Resume</a>
-                <a href="index.html#contact">Contact</a>
+                <a class="contact-nav" href="index.html#contact">Contact <span aria-hidden="true">↗</span></a>
             </nav>
             <button class="theme-toggle" type="button" aria-label="Switch to dark theme">
                 <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
@@ -199,7 +203,7 @@
         <p>Boston, MA</p>
     </footer>
 
-    <script src="script.js"></script>
+    <script src="script.js?v=20261212"></script>
 </body>
 
 </html>

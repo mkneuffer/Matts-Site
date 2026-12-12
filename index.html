@@ -11,12 +11,12 @@
     <meta property="og:image" content="https://matthewneuffer.com/images/web/esamtac.jpg">
     <link rel="icon" href="images/MN.jpg">
     <script>
-        try { if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch (e) { }
+        try { if (localStorage.getItem('theme') !== 'light') document.documentElement.dataset.theme = 'dark'; } catch (e) { document.documentElement.dataset.theme = 'dark'; }
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..800;1,400..800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=20261012-video">
+    <link rel="stylesheet" href="styles.css?v=20261212">
     <script type="importmap">
         {
             "imports": {
@@ -46,14 +46,17 @@
 
     <header class="site-nav">
         <div class="nav-inner">
-            <a class="nav-name" href="index.html">Matthew Neuffer</a>
+            <a class="nav-name" href="index.html">
+                <svg viewBox="0 0 52 32" width="44" aria-hidden="true"><path fill="currentColor" d="M0 30 7 2h6l5 15L30 2h6l-7 28h-6l4-16-11 13-5-13-4 16zM37 7l6 12 4-17h5l-7 28h-5l-6-12z"/></svg>
+                Matthew Neuffer
+            </a>
             <nav class="nav-links" id="nav-links" aria-label="Main">
-                <a href="#about">About</a>
                 <a href="#work">Work</a>
                 <a href="#index">Index</a>
+                <a href="#about">About</a>
                 <a href="#experience">Experience</a>
                 <a href="resume.html">Resume</a>
-                <a href="#contact">Contact</a>
+                <a class="contact-nav" href="#contact">Contact <span aria-hidden="true">↗</span></a>
             </nav>
             <button class="theme-toggle" type="button" aria-label="Switch to dark theme">
                 <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
@@ -65,22 +68,33 @@
 
     <main>
         <section class="hero" aria-labelledby="hero-title">
-            <div class="hero-copy">
-                <h1 id="hero-title">XR developer building training simulations and mixed reality for Meta&nbsp;Quest.</h1>
-                <p class="hero-lede">I work in Unreal Engine&nbsp;5, Unity, and OpenXR, and connect headset apps to the systems around them: learning platforms, APIs, and cloud services. Currently XR Specialist at ProtoGen, based in Boston.</p>
-                <ul class="hero-links">
-                    <li><a href="#work">Selected work</a></li>
-                    <li><a href="Resume/Matthew Neuffer Resume.pdf" download>Resume (PDF)</a></li>
-                    <li><a href="mailto:matthewneuffer@gmail.com">matthewneuffer@gmail.com</a></li>
-                </ul>
-            </div>
-            <figure class="hero-figure">
-                <div class="hero-canvas">
-                    <canvas aria-label="Interactive 3D scene: a mixed reality room with a tabletop hologram cycling through project scenes" role="img"></canvas>
+            <canvas class="terrain" aria-hidden="true"></canvas>
+            <div class="hero-inner">
+                <div class="hero-copy">
+                    <p class="eyebrow">XR developer <span>/</span> Boston, MA</p>
+                    <h1 id="hero-title">Matthew<br>Neuffer<span>.</span></h1>
+                    <p class="hero-lede">I build VR training simulations and mixed reality experiences for Meta Quest using Unreal Engine 5, Unity, and OpenXR.</p>
+                    <div class="hero-links">
+                        <a class="button primary" href="#work">View work <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14m-6-6 6 6 6-6"/></svg></a>
+                        <a class="button" href="Resume/Matthew Neuffer Resume.pdf" download>Resume <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v11m-5-5 5 5 5-5M3 13v4h14v-4"/></svg></a>
+                    </div>
                 </div>
-                <p class="scene-label" data-scene-label>Microgrid planner</p>
-                <figcaption>A mixed reality room with a tabletop hologram that cycles through the kinds of work I build. Point at a surface to place a reticle; click to rescan.</figcaption>
-            </figure>
+                <div class="device">
+                    <img src="images/web/headset.webp" width="1536" height="1024" alt="Meta Quest 3 headset" fetchpriority="high">
+                    <button type="button" class="demo" aria-haspopup="dialog">
+                        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m10 1 8 4.5v9L10 19l-8-4.5v-9zM2 5.5l8 4.5 8-4.5M10 10v9"/></svg>
+                        Explore 3D scene
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="work" aria-labelledby="work-title">
+            <header class="section-head">
+                <h2 id="work-title">Selected work</h2>
+                <a href="#index">All projects <span aria-hidden="true">↗</span></a>
+            </header>
+            <div class="featured" id="featured"></div>
         </section>
 
         <section class="section" id="about" aria-labelledby="about-title">
@@ -101,20 +115,13 @@
             </div>
         </section>
 
-        <section class="section" id="work" aria-labelledby="work-title">
-            <header class="section-head">
-                <h2 id="work-title">Selected work</h2>
-                <p>Current XR work, with the engine, runtime, and hardware behind each project.</p>
-            </header>
-            <div class="featured" id="featured"></div>
-        </section>
-
         <section class="section" id="index" aria-labelledby="index-title">
             <header class="section-head">
-                <h2 id="index-title">Index</h2>
-                <p>Every project, from AR experiments in 2017 to today. Open any row for video, live sites, and details.</p>
+                <h2 id="index-title">Project index</h2>
+                <input type="search" id="project-search" placeholder="Search projects, tools, or organizations" aria-label="Search projects, tools, or organizations" aria-controls="project-grid">
             </header>
             <div class="filters" role="group" aria-label="Filter projects by type" id="filters"></div>
+            <p id="search-status" role="status"></p>
             <ul class="index-list" id="project-grid"></ul>
             <p class="ask-about" id="ask-about"></p>
         </section>
@@ -212,13 +219,25 @@
         <p>Boston, MA</p>
     </footer>
 
+    <dialog class="scene" aria-labelledby="scene-title">
+        <form method="dialog"><h2 id="scene-title">Mixed reality lab</h2><button class="button">Close</button></form>
+        <p role="status">Loading 3D scene…</p>
+        <figure class="hero-figure">
+            <div class="hero-canvas">
+                <canvas aria-label="Interactive 3D scene: a mixed reality room with a tabletop hologram cycling through project scenes" role="img"></canvas>
+            </div>
+            <p class="scene-label" data-scene-label>Microgrid planner</p>
+            <figcaption>A mixed reality room with a tabletop hologram that cycles through the kinds of work I build. Point at a surface to place a reticle; click to rescan.</figcaption>
+        </figure>
+    </dialog>
+
     <dialog class="project-sheet" id="project-sheet" aria-labelledby="sheet-title">
         <div class="sheet-inner" id="sheet-inner"></div>
     </dialog>
 
     <script src="projects.js?v=20261012-eagleeye-credit"></script>
-    <script src="script.js?v=20261012-video"></script>
-    <script type="module" src="hero3d.js"></script>
+    <script src="script.js?v=20261212"></script>
+
 </body>
 
 </html>

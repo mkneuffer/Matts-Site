@@ -109,12 +109,29 @@
             `<button class="filter" type="button" data-filter="all" aria-pressed="true">All<span class="count">${PROJECTS.length}</span></button>` +
             keys.map((k) => `<button class="filter" type="button" data-filter="${k}" aria-pressed="false">${esc(CATEGORIES[k].label)}<span class="count">${counts[k]}</span></button>`).join('');
 
+        const search = document.getElementById('project-search');
+        const status = document.getElementById('search-status');
+        const rows = Array.from(grid.children);
+        const entries = PROJECTS.map(p => [p.title, p.org, p.year, p.summary, typeLabel(p), ...(p.tools || [])].join(' ').toLowerCase());
+
+        function updateResults() {
+            const category = filters.querySelector('[aria-pressed="true"]').dataset.filter;
+            const query = search.value.toLowerCase().trim();
+            let count = 0;
+            rows.forEach((row, i) => {
+                row.hidden = (category !== 'all' && row.dataset.category !== category) || !entries[i].includes(query);
+                if (!row.hidden) count++;
+            });
+            status.textContent = !count ? 'No matches. Try another search or category.'
+                : query ? count + (count === 1 ? ' project' : ' projects') : '';
+        }
+
+        search.addEventListener('input', updateResults);
         filters.addEventListener('click', (e) => {
             const btn = e.target.closest('[data-filter]');
             if (!btn) return;
-            const f = btn.dataset.filter;
             filters.querySelectorAll('[data-filter]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-            grid.querySelectorAll('li').forEach((li) => { li.hidden = f !== 'all' && li.dataset.category !== f; });
+            updateResults();
         });
     }
 
@@ -347,3 +364,81 @@
     new ResizeObserver(size).observe(el);
 })();
 
+
+// Load the interactive room only when requested.
+(function () {
+    const dialog = document.querySelector('.scene');
+    if (!dialog) return;
+    document.querySelector('.demo').addEventListener('click', async () => {
+        dialog.showModal();
+        const status = dialog.querySelector('[role=status]');
+        try {
+            await import('./hero3d.js');
+            if (dialog.querySelector('.is-ready')) {
+                status.hidden = true;
+                return;
+            }
+        } catch {
+            // The external Three.js module may be offline.
+        }
+        status.textContent = 'The scene needs WebGL and an internet connection. Check both and reload to try again.';
+    });
+})();
+
+// Draw a static landscape at the actual viewport resolution.
+(function () {
+    const canvas = document.querySelector('.terrain');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    function draw() {
+        const w = canvas.clientWidth;
+        const h = canvas.clientHeight;
+        const scale = Math.min(window.devicePixelRatio, 2);
+        canvas.width = w * scale;
+        canvas.height = h * scale;
+        ctx.scale(scale, scale);
+        ctx.strokeStyle = ctx.fillStyle = getComputedStyle(canvas).getPropertyValue('--accent');
+        const mobile = w <= 760;
+        const height = mobile ? h * .45 : h;
+        const horizon = h - height * .44;
+        const center = mobile ? .5 : .74;
+
+        // Scattered points above the grid
+        for (let i = 1; i < w * .32; i++) {
+            const x = w * ((i * .618034) % 1);
+            const y = h - height * (.2 + ((i * .754878) % 1) * .8);
+            ctx.globalAlpha = .15 + (i % 7) * .075;
+            const size = i % 8 ? 1 : 2;
+            ctx.fillRect(x, y, size, size);
+        }
+
+        const cols = Math.ceil(w / 16);
+        const previous = [];
+        ctx.lineWidth = .75;
+        for (let row = 0; row <= 52; row++) {
+            const z = row / 52;
+            ctx.globalAlpha = (.12 + .32 * Math.sin(z * Math.PI)) * (1 - z ** 3);
+            ctx.beginPath();
+            for (let col = -cols * 2; col <= cols; col++) {
+                const x = col * 16 * (.58 + z * 1.7);
+                const u = x / height;
+                const ridge = Math.cos(u * 5 - z * 6) * .085 + Math.sin(u * 10 + z * 6) * .046
+                    + Math.cos(u * 15 + z * 4) * .025;
+                const y = horizon + height * (.61 * z ** 1.65 + ridge * (1 - z) - .12 * Math.abs(u));
+                const px = x + w * center;
+                ctx.lineTo(px, y);
+                if (row) {
+                    ctx.lineTo(...previous[col + 2 * cols]);
+                    ctx.moveTo(px, y);
+                }
+                previous[col + 2 * cols] = [px, y];
+            }
+            ctx.stroke();
+        }
+    }
+
+    new ResizeObserver(draw).observe(canvas);
+    document.addEventListener('themechange', draw);
+})();

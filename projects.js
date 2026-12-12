@@ -399,7 +399,7 @@ const PROJECTS = [
         featured: true,
         org: 'Meta VR Start Developer Competition 2026 (Winner, Best Agentic Interaction)',
         year: '2026',
-        cover: { src: 'images/web/page-studio-winner.jpg', fit: 'contain', alt: 'Page Studio winner card: Best Agentic Interaction, Meta VR Start Developer Competition 2026' },
+        cover: { src: 'images/web/page-studio-winner.jpg', alt: 'Page Studio winner card: Best Agentic Interaction, Meta VR Start Developer Competition 2026' },
         summary: 'Winner of Best Agentic Interaction at the Meta VR Start Developer Competition 2026. A hands-first website studio for Meta Quest that uses your room instead of a screen. Build a site on your real desk, see it live on real-size phones, tablets, and monitors at once, and publish it to your phone with a QR code.',
         tools: ['Unity 6', 'Meta XR SDK', 'Interaction SDK', 'Depth API', 'Spatial anchors', 'Whisper', 'WebXR'],
         specs: [

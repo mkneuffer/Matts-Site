@@ -350,6 +350,7 @@
             history.replaceState(null, '', location.pathname + location.search + returnHash);
         }
         if (opener && document.contains(opener)) opener.focus({ preventScroll: true });
+        opener = null;
     });
 
     sheet.addEventListener('click', (e) => {
